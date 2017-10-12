@@ -621,7 +621,7 @@
 ;;; return a bundle of the new <variable, domain> alist and constraint list
 ;;; as obtained by imposing arc consistency.
 (e1:define (csp:arc-consistency variables wcs)
-  ;; FIXME: really implement arc concistency.
+  ;; FIXME: really implement arc consistency.
   (e1:bundle variables wcs))
 
 
