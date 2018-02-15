@@ -1,6 +1,6 @@
 \input texinfo.tex @c This is -*- texinfo -*- -*- coding: utf-8 -*-
 @c This pushover manual is part of GNU epsilon.
-@c Copyright (C) 2016  Luca Saiu
+@c Copyright (C) 2016, 2018  Luca Saiu
 @c Written by Luca Saiu
 
 @c Permission is granted to copy, distribute and/or modify this document
@@ -58,7 +58,7 @@ compiler benchmark and as an interesting diversion.  Like the rest of
 GNU epsilon Pushover is free software, distributed under the GNU
 General Public License version 3 or later.
 
-Copyright @copyright{} 2016 Luca Saiu
+Copyright @copyright{} 2016, 2018 Luca Saiu
 
 Written by Luca Saiu
 
@@ -153,7 +153,7 @@ working in pairs.  The version they had to turn in was @emph{for two
 human players only}, without computer play of any kind.
 @*
 When first reading the specification I recognized the game as a slight
-variant of something I had played once a few years before at during a
+variant of something I had played once a few years before during a
 Summer picnic at Parc de Sceaux, on a wooden set brought along by some
 friend of a friend.
 
@@ -205,7 +205,7 @@ session.  I announced at the beginning that I would show my
 computer-playing implementation of the game to the students who were
 interested after evaluation, and explain how it worked.  Of course
 nothing of that was mandatory: everyone was free to leave right after
-showing me their project.
+showing me the code and answering my questions.
 @*
 @cindex minimax
 @cindex whiteboard
@@ -289,7 +289,7 @@ the same time as an example of epsilon programming and as a benchmark:
 the program does a considerable amount of computation, and the current
 version also generates quite a lot of garbage, stressing the memory
 system.  Computing the best move is exponential in time, but not in
-space.
+(alive) space.
 
 @cindex optimizations
 @cindex convenience
@@ -411,14 +411,14 @@ Pushover's game complexity.
 @cindex column
 @cindex turn
 @cindex push
-Pushover is game of two players named @emph{Black} and @emph{White},
+Pushover is game of two players named @dfn{Black} and @dfn{White},
 played on a square board.  Starting from an empty board Black and
-White take turns pushing one @emph{piece} of their color from one of
+White take turns pushing one @dfn{piece} of their color from one of
 the four edges towards the interior of the board, horizontally or
 vertically.  Whenever a piece is being pushed onto an already occupied
 case the previous piece is pushed along the same direction.  If a
 whole row or column is occupied pushing one further piece from an edge
-causes the farthest piece to fall off (or to be @emph{ejected} from)
+causes the farthest piece to fall off (or to be @dfn{ejected} from)
 the opposite edge.
 @cindex opponent color
 @cindex eject restriction
@@ -458,10 +458,10 @@ By convention Black moves first.
 @cindex size, board
 @cindex square
 @cindex case
-The board is a square of @emph{cases} having sides of length @math{n}
+The board is a square of @dfn{cases} having sides of length @math{n}
 cases, for some predetermined value of @math{n} in the range from
 @math{3} to @math{9}, both extremes included.  Each case in the board
-may be empty or occupied by one @emph{piece} of either color.
+may be empty or occupied by one @dfn{piece} of either color.
 
 @float Figure,fig:board
 @smallexample
@@ -487,8 +487,8 @@ perimeter; the central case is not reachable by the first move.}
 @cindex row
 @cindex column
 @cindex board
-A board has four @emph{edges}: @emph{top}, @emph{bottom}, @emph{left}
-and @emph{right}.  A board is drawn as shown in @ref{fig:board} for
+A board has four @dfn{edges}: @dfn{top}, @dfn{bottom}, @dfn{left}
+and @dfn{right}.  A board is drawn as shown in @ref{fig:board} for
 size @math{n = 3}.  Rows and columns are numbered from @math{1} to
 @math{n} included, with the origin top-left: then row 1 corresponds to
 the top edge, row @math{n} to the bottom edge, column @math{1} to the
@@ -507,7 +507,7 @@ pieces as @samp{W}.  In the program output the characters @samp{B} and
 @samp{W} may appear in two distinct colors.
 @cindex position
 @cindex configuration
-We call @emph{position} any specific board configuration such as the one
+We call @dfn{position} any specific board configuration such as the one
 in @ref{fig:board} or the left one in @ref{fig:eject}.
 
 @c ----------------------------------------------------------------------
@@ -526,7 +526,7 @@ players always playing one move each until the game ends.
 @cindex edge
 @cindex edge letter
 @anchor{move-notation}
-A @emph{move} consists of pushing one piece of the player's color
+A @dfn{move} consists of pushing one piece of the player's color
 inwards from an edge.  The move can be written as two characters, the
 first representing the edge (@samp{T} for top, @samp{B} for bottom,
 @samp{L} for left or @samp{R} for right) and the second a row or
@@ -559,7 +559,7 @@ other way the Black piece is not moved as the result of White's move.}
 @cindex eject
 @cindex hole
 Whenever the case into which a player moves is already occupied, one
-piece is @emph{pushed} to make place, in the same direction of the
+piece is @dfn{pushed} to make place, in the same direction of the
 player's move (see @ref{fig:first-move-L2}).  This displacement of the
 outermost piece may cause in its turn other displacements in the same
 row or column, until either the last displaced piece is pushed into a
@@ -624,7 +624,7 @@ opponent's.}
 Ejection only happens when the involved row (for a push from the left
 or right edge) or column (for a push from the top or bottom edge) is
 completely occupied: if at least one free case exists in the row or
-column then a @emph{hole} will be filled and no place will fall off the
+column then a @dfn{hole} will be filled and no place will fall off the
 board, as shown in @ref{fig:fill-first-hole}. @c and @c@ref{fig:fill-large-hole}.
 In every case the free case in the
 involved row or column which is closest to the edge from which the
@@ -685,7 +685,7 @@ or if the game ends in a draw.
 @cindex final score
 @cindex row
 @cindex column
-The Black final @emph{score} is the sum of the number of rows
+The Black final @dfn{score} is the sum of the number of rows
 completely occupied by Black pieces and the number of columns
 completely occupied by Black pieces.  For this purpose every row or
 column counts as one point: the fact that pieces are aligned
@@ -777,9 +777,9 @@ combinatorial game.
 @cindex game tree
 @cindex depth, game tree
 Any notion of game complexity for combinatorial games depends on the game
-@emph{branching factor} and its @emph{game-tree depth}.
+@dfn{branching factor} and its @dfn{game-tree depth}.
 
-@emph{FIXME: the followin paragraph is not completely exact.  The initial
+@emph{FIXME: the following paragraph is not completely exact.  The initial
 complexity is less than @math{4n}: the board is empty, therefore
 pushing ``into an angle'' has the same effect independently from the
 direction.  This changes later, when rows and columns fill.}
@@ -913,7 +913,7 @@ At the prompt a human player can also quit the program by typing
 @cindex ply
 @cindex minimax
 @cindex depth, analysis
-A human player may optionally benefit from @emph{computer
+A human player may optionally benefit from @dfn{computer
 hints}, computed with the minimax algorithm described right
 below.  If hints are enabled then the computer searches for an
 optimal move at the specified depth in plies, and presents it to the
@@ -930,7 +930,7 @@ reject it and play a different move.
 @cindex minimax
 @item @emph{minimax},
 a straightforward implementation of the classical algorithm without
-@alphabetapruning{} or any heuristic.  Analysis @emph{depth} may be
+@alphabetapruning{} or any heuristic.  Analysis @dfn{depth} may be
 specified in plies, from 1 to 9 included --- a depth of 9 plies being
 already impractical with the current implementation.  The algorithm is
 exponential in time, but not in space.
@@ -960,7 +960,7 @@ algorithms in the future, to compare against a baseline.
 @cindex weakness
 @cindex loop, game
 Two deterministic algorithms played against one another are prone to
-enter a @emph{game loop}, endlessly playing the same sequence of
+enter a @dfn{game loop}, endlessly playing the same sequence of
 moves; in rare circumstances nondeterministic algorithms may enter a
 game loop as well, for example when the set of optimal moves is a
 singleton for two consecutive plies, and the second move yields the
@@ -1039,7 +1039,7 @@ option is not specified is @math{@var{n}=4}.
 @cindex tournament
 @anchor{@option{--tournament}}
 @item --tournament=@var{n}
-Instead of a single game play a @emph{tournament} of @var{n} games one
+Instead of a single game play a @dfn{tournament} of @var{n} games one
 after another, at the end printing statistics about Black victories,
 White victories and draws.  The statistics format is as follows:
 @smallexample
@@ -1208,5 +1208,4 @@ plies would make search run @math{16n^2} times slower.
 @c ======================================================================
 @bye
 
-FIXME: replace @emph with @dfn where appropriate.
 FIXME: link the epsilon Info documentation when I update it.
