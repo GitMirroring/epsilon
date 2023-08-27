@@ -414,7 +414,7 @@ EXTRA_DIST += \
 $(srcdir)/svm/parser.c: svm/parser.y
 	$(YACC) -p svm_ -o $@ $(AM_YFLAGS) $^
 $(srcdir)/svm/parser.h: svm/parser.c
-	true # Do nothing: this is generated together with its companion .c file
+	@true # Do nothing: this is generated together with its companion .c file
 $(srcdir)/svm/scanner.c: svm/scanner.l
 	$(LEX) -Psvm_ -o$@ $(AM_LFLAGS) $^
 $(srcdir)/svm/parser.y: svm/parser.y-template svm/scanner.l-template svm/generate-c-support
