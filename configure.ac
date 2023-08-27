@@ -3,7 +3,7 @@
 
 ## Copyright (C) 2002, 2003, 2005, 2006, 2007, 2008, 2014, 2015, 2016 Luca Saiu
 ## Copyright (C) 2012 Université Paris 13
-## Updated by Luca Saiu in 2004 and 2013
+## Updated by Luca Saiu in 2004, 2013, 2023
 
 ## Written by Luca Saiu
 ## (based on old GNU epsilon's configure.ac and NAUSEA's configure.ac,
@@ -37,7 +37,7 @@ AC_INIT([GNU epsilon],
         [bug-epsilon@gnu.org],
         [epsilon],
         [http://www.gnu.org/software/epsilon])
-AC_PREREQ(2.65)
+AC_PREREQ([2.71])
 
 # This is used for --version .  See standards.info for the rationale.
 AC_DEFINE_UNQUOTED(SHORT_COPYRIGHT_NOTICE, "Copyright (C) Luca Saiu 2016",
@@ -126,7 +126,7 @@ dnl #AC_CONFIG_AUX_DIR([libltdl/config])
 dnl #AC_CONFIG_MACRO_DIR([libltdl/m4])
 
 dnl #_LT_SET_OPTION([LT_INIT],[dlopen])
-dnl #AC_DIAGNOSE([obsolete],[AC_LIBTOOL_DLOPEN: Remove this warning and the call to _LT_SET_OPTION when you
+dnl #m4_warn([obsolete],[AC_LIBTOOL_DLOPEN: Remove this warning and the call to _LT_SET_OPTION when you
 dnl #put the `dlopen' option into LT_INIT's first parameter.])
 
 dnl LT_FUNC_DLSYM_USCORE # define DLSYM_USCORE if we need to prepend _ to dlsym()'d names 
@@ -190,7 +190,7 @@ else
 fi
 AC_C_INLINE
 AM_PROG_CC_C_O
-AC_PROG_CC_C99
+AC_PROG_CC
 AC_C_CHAR_UNSIGNED
 if test "x$ac_cv_c_char_unsigned" = "xyes"; then
   AC_SUBST(c_char_unsigned, "t")
@@ -206,7 +206,7 @@ AC_PROG_MAKE_SET
 AC_PROG_AWK
 
 # Check for Lex:
-AM_PROG_LEX
+AC_PROG_LEX([noyywrap])
 if test "$LEX" != flex; then
   AC_MSG_ERROR([ERROR: flex is required.
                 You can get it from ftp://ftp.gnu.org/non-gnu/flex])
@@ -366,7 +366,6 @@ fi
 ## To do: add checks for the same libraries' *headers*. It's easy.
 
 # Checks for header files.
-AC_HEADER_STDC
 AC_CHECK_HEADERS([fcntl.h limits.h malloc.h stddef.h stdlib.h string.h sys/time.h unistd.h])
 
 # Checks for typedefs, structures, and compiler characteristics.
@@ -374,7 +373,6 @@ AC_C_CONST
 AC_HEADER_STDBOOL
 AC_C_INLINE
 AC_TYPE_SIZE_T
-#AC_HEADER_TIME
 
 # Checks for library functions.
 AC_FUNC_MALLOC
