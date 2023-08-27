@@ -5,6 +5,7 @@
 ## (based on the eAM and NAUSEA Makefile.am files, both by Luca Saiu)
 ## Copyright (C) 2012 Université Paris 13
 ## Copyright (C) 2012 Luca Saiu
+## Minor updates by Luca Saiu in 2023
 
 ## Written by Luca Saiu
 
