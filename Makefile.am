@@ -133,7 +133,10 @@ AM_CFLAGS += @GUILE_CFLAGS@
 #AM_CFLAGS += -rdynamic
 
 #AM_LDFLAGS += -export-dynamic -rdynamic -dlopen self @GUILE_LDFLAGS@
-AM_LDFLAGS += @GUILE_LDFLAGS@
+#AM_LDFLAGS += @GUILE_LDFLAGS@
+# At least some of the -l options in @GUILE_LDFLAGS@ need to go at the end
+# of the command line, and so they do not really count as ld flags.
+LIBS += @GUILE_LDFLAGS@
 
 ## A variant of what is suggested by libtoolize:
 #ACLOCAL_AMFLAGS = -I build-aux
