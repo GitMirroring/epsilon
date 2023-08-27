@@ -100,6 +100,7 @@ void epsilon_data_initialize(void){
 #ifdef EPSILON_EGC
   egc_initialize ();
 #else
+  printf ("Initialising GC...\n");
   GC_INIT();
 #if HAVE_GC_ALLOW_REGISTER_THREADS
   GC_allow_register_threads();

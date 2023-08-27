@@ -1,3 +1,15 @@
+;;;;; Scratch C64
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(e1:define fixnum:/%-initial-mask
+  (fixnum:long-division-initial-mask (e0:value 1)))
+
+(e1:define (fixnum:non-primitive-/%-unsigned n d)
+  (fixnum:non-primitive-/%-unsigned-helper n d
+                                           fixnum:/%-initial-mask
+                                           (e0:value 0) (e0:value 0)))
+
+
 ;;;;; Inlining
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -57,7 +69,7 @@
 
 (e1:define (inliner:inline-calls-in-procedures! call-graph inlinable?-closure)
   (e1:let* ((procedures (call-graph:call-graph->procedures call-graph))
-            (procedures (call-graph:topological-sort procedures-call-graph))
+            (procedures (call-graph:topological-sort call-graph))
             (callees-to-inline (list:filter inlinable?-closure procedures)))
     (e1:dolist (procedure procedures)
       (inliner:inline-calls-in-procedure! procedure callees-to-inline))))
@@ -122,15 +134,3 @@
        (e1:if (fixnum:zero? p)
          (fio:write "* <indirect>\n")
          (fio:write "* " (sy p) "\n")))))
-
-
-;;;;; Scratch C64
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(e1:define fixnum:/%-initial-mask
-  (fixnum:long-division-initial-mask (e0:value 1)))
-
-(e1:define (fixnum:non-primitive-/%-unsigned n d)
-  (fixnum:non-primitive-/%-unsigned-helper n d
-                                           fixnum:/%-initial-mask
-                                           (e0:value 0) (e0:value 0)))

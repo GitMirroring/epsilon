@@ -98,6 +98,12 @@ if COMPILING_FOR_POWERPC
   AM_CFLAGS += -mregnames
 endif
 
+# Scratch late 2020: begin
+#AM_CFLAGS += -fPIC -fPIE
+#AM_LDFLAGS += -fPIC -fPIE
+# Scratch late 2020: end
+
+
 # # To do: this is good for threading (only)
 # AM_CFLAGS += -fno-gcse
 
