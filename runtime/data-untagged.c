@@ -75,7 +75,7 @@ inline epsilon_value epsilon_manually_allocate_with_epsilon_int_length(epsilon_i
   return epsilon_gc_allocate_with_epsilon_int_length(length_in_words);
 }
 inline epsilon_value epsilon_gc_allocate_with_epsilon_int_length(epsilon_int length_in_words){
-  return GC_malloc(length_in_words * sizeof(epsilon_value));
+  return GC_MALLOC(length_in_words * sizeof(epsilon_value));
 }
 inline void epsilon_manually_destroy(epsilon_value pointer_value){
   //free(pointer_value);

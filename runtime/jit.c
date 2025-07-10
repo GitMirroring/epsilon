@@ -29,6 +29,14 @@
 #include "runtime.h"
 #include "config.h"
 
+#include <pthread.h>
+//#define GC_DEBUG
+#define GC_THREADS
+#include <gc/gc.h> // FIXME: does this need to be here?
+#ifndef GC_API
+#define GC_API
+#endif
+
 //#undef ENABLE_JIT_THREADING
 
 struct ejit_thread_state
@@ -320,7 +328,7 @@ ejit_push_epsilon_literal (ejit_compiler_state_t s, epsilon_value literal)
 static void
 jit_copy_slots (epsilon_value *frame_bottom,
                 long first_source_slot, long first_target_slot, size_t slot_no)
-  __attribute__ ((hot, always_inline));
+  __attribute__ ((hot));
 
 static void
 jit_copy_slots (epsilon_value *frame_bottom,
@@ -563,8 +571,8 @@ ejit_initialize_or_run_code (int initialize, ejit_code_t code,
       = epsilon_load_with_epsilon_int_offset (literals,
                                               (long)((ip + 1)->literal));
 #ifdef ENABLE_DEBUG
-    if (EPSILON_UNLIKELY (epsilon_load_with_epsilon_int_offset (symbol, 1))
-        == epsilon_value_zero)
+    if (EPSILON_UNLIKELY (epsilon_load_with_epsilon_int_offset (symbol, 1)
+                          == epsilon_value_zero))
       epsilon_fatal ("%s accessing unbound global", __func__);
 #endif // #ifdef ENABLE_DEBUG
     epsilon_value global_binding

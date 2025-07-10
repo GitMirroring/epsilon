@@ -578,6 +578,10 @@ static void epsilon_primitive_io_write_value(epsilon_value *stack){
 #endif // #ifdef EPSILON_RUNTIME_UNTAGGED
 }
 
+
+void
+ejit_evaluate_expression (epsilon_value expression);
+
 static void
 epsilon_primitive_jit_run (epsilon_value *stack){
   ejit_evaluate_expression (stack[0]);

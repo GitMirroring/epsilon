@@ -26,6 +26,7 @@
 #include "../utility/utility.h"
 #include "epsilon0-interpreter.h"
 #include "c-primitives.h"
+#include "data.h"
 #include <libguile.h> // FIXME: remove this dependency
 
 #define EPSILON_EVAL_STACK_ELEMENT_NO 1000000

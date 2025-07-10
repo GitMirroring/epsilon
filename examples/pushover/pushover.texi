@@ -984,8 +984,8 @@ Every option taking a parameter, shown below with a @samp{=} sign
 followed by a parameter placeholder, may be provided either as a
 single argument including the @samp{=} sign followed by the parameter,
 or as two separate arguments without the @samp{=} sign: for example the
-program will indifferently accept @samp{--black=m3d} and @samp{--black
-m3d}.
+program will indifferently accept @samp{--black=m3n} and @samp{--black
+m3n}.
 
 If the same option is specified multiple times with different
 parameters @emph{the last parameter} will take precedence, which may

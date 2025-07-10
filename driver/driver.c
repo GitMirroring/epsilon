@@ -28,6 +28,14 @@
 #include "movinggc/movinggc.h"
 #endif // #ifdef EPSILON_EGC
 
+#include <pthread.h>
+//#define GC_DEBUG
+#define GC_THREADS
+#include <gc/gc.h> // FIXME: does this need to be here?
+#ifndef GC_API
+#define GC_API
+#endif
+
 void epsilon_main_entry_point(epsilon_value*);
 
 // FIXME: factorize, replacing old cruft

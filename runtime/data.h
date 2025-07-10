@@ -61,9 +61,9 @@ epsilon_value epsilon_foreign_pointer_to_epsilon_value(void *p);
 void* epsilon_value_to_foreign_pointer(epsilon_value value);
 bool epsilon_value_to_bool(epsilon_value value);
 epsilon_value epsilon_bool_to_epsilon_value(bool b);
+#endif // #ifndef EPSILON_RUNTIME_UNTAGGED
 epsilon_thread epsilon_value_to_thread(epsilon_value value);
 epsilon_value epsilon_thread_to_epsilon_value(epsilon_thread thread);
-#endif // #ifndef EPSILON_RUNTIME_UNTAGGED
 
 epsilon_thread epsilon_current_thread(void);
 

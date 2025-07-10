@@ -182,7 +182,7 @@ inline epsilon_value epsilon_gc_allocate_with_epsilon_int_length(epsilon_int len
 #ifdef EPSILON_EGC
   epsilon_int* address = egc_allocate_words_inizializing (length_in_words);
 #else
-  epsilon_int* address = GC_malloc((length_in_words + 1) * sizeof(epsilon_value));
+  epsilon_int* address = GC_MALLOC((length_in_words + 1) * sizeof(epsilon_value));
 #endif // #ifdef EPSILON_EGC
   *address = length_in_words;
   return EPSILON_TAG_POINTER(address);

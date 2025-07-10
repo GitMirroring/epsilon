@@ -370,7 +370,7 @@
 ;;; This follows Bawden's updated proposal (different from the older
 ;;; one in [Alan Bawden, "Quasiquotation in Lisp", 1999], Appendix B),
 ;;; as quoted by Kent Dybvig at
-;;; http://www.r6rs.org/r6rs-editors/2006-June/001376.html .  The new
+;;; http::/www.r6rs.org:r6rs-editors:2006-June:001376.html.  The new
 ;;; version was eventually adopted in R6RS.
 
 ;;; Compute once and for all some symbolic constants we're gonna use:

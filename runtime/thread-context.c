@@ -30,6 +30,14 @@
 #include "movinggc/movinggc.h"
 #endif // #ifdef EPSILON_EGC
 
+#include <pthread.h>
+//#define GC_DEBUG
+#define GC_THREADS
+#include <gc/gc.h> // FIXME: does this need to be here?
+#ifndef GC_API
+#define GC_API
+#endif
+
 #define EPSILON_STACK_ELEMENT_NO (1 << 12)
 
 // FIXME: add support for the epsilon GC

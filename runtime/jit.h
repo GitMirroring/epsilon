@@ -81,6 +81,6 @@ ejit_recompile_procedure (epsilon_value symbol)
 
 void
 ejit_compile_procedure_if_needed (epsilon_value symbol)
-  __attribute__ ((hot, inline));
+  __attribute__ ((hot));
 
 #endif // #ifndef EPSILON_JIT_H_

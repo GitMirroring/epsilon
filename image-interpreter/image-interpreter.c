@@ -1,7 +1,7 @@
 /* Image interpreter.
 
    Copyright (C) 2012, 2016  Luca Saiu
-   Updated in 2015 by Luca Saiu
+   Updated in 2015 and 2025 by Luca Saiu
    Written by Luca Saiu
 
    This file is part of GNU epsilon.
@@ -24,6 +24,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <ctype.h>
 #include "../utility/utility.h"
 #include "../runtime/runtime.h"
 
