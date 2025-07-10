@@ -90,7 +90,7 @@ inline epsilon_int epsilon_value_length(epsilon_value x){
 #ifndef EPSILON_RUNTIME_SMOB
 #include <pthread.h>
 //#define GC_DEBUG
-//#define GC_THREADS
+#define GC_THREADS
 #include <gc/gc.h> // FIXME: does this need to be here?
 #ifndef GC_API
 #define GC_API
