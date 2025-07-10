@@ -2,7 +2,7 @@
 
    Copyright (C) 2012 Luca Saiu
    Written by Luca Saiu
-   Updated in 2013 and 2016 by Luca Saiu
+   Updated in 2013, 2016 and 2025 by Luca Saiu
 
    This file is part of GNU epsilon.
 
@@ -90,7 +90,7 @@ void epsilon_call_c_primitive_by_index(epsilon_int index, epsilon_value *stack);
 
 /* This is a way of avoiding the overhead of epsilon_call_c_primitive_by_index,
    particularly useful from generated assembly code: */
-extern const epsilon_c_primitive_function const
+extern const epsilon_c_primitive_function
 epsilon_c_primitive_functions[];
 extern struct epsilon_c_primitive_descriptor epsilon_c_primitive_descriptors[];
 
